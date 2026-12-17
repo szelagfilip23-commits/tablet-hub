@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tablet Hub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Dekoracyjne poświaty w tle -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow glow-blue"></div>
+    <div class="glow glow-purple"></div>
+    <div class="glow glow-emerald"></div>
+  </div>
+
+  <!-- Nakładka przyciemnienia nocnego (22:00 - 04:00) -->
+  <div id="night-dimmer" class="night-dimmer" aria-hidden="true"></div>
+
+  <!-- Górny pasek nawigacji po ekranach -->
+  <header class="topbar">
+    <button class="nav-btn" data-screen="0" type="button">Aplikacje</button>
+    <button class="nav-btn active" data-screen="1" type="button">Główny</button>
+    <button class="nav-btn" data-screen="2" type="button">Notatnik</button>
+    <button class="nav-btn" data-screen="3" type="button">Zadania</button>
+  </header>
+
+  <!-- Karuzela ekranów -->
+  <main id="stage-viewport" class="stage-viewport">
+    <div id="stage-track" class="stage-track">
+
+      <!-- 1. LEWY EKRAN: APLIKACJE -->
+      <section class="screen" data-index="0">
+        <div class="screen-inner">
+          <div class="screen-header">
+            <h2>Aplikacje</h2>
+            <span class="hint">Przesuń w prawo → Główny</span>
+          </div>
+
+          <div id="apps-grid" class="apps-grid">
+            <button id="open-diary-btn" class="app-tile tile-diary" type="button">
+              <span class="app-icon">📘</span>
+              <span class="app-title">Dziennik</span>
+              <span class="app-sub">Plan lekcji na tydzień</span>
+            </button>
+
+            <button id="open-alarm-btn" class="app-tile tile-alarm" type="button">
+              <span class="app-icon">⏰</span>
+              <span class="app-title">Alarm</span>
+              <span class="app-sub" id="alarm-tile-sub">Wyłączony</span>
+            </button>
+
+            <div class="app-tile placeholder tile-slot">
+              <span class="app-icon">⚡</span>
+              <span class="app-title">Wolny slot</span>
+              <span class="app-sub">Dodamy wkrótce</span>
+            </div>
+
+            <div class="app-tile placeholder tile-slot">
+              <span class="app-icon">🎛️</span>
+              <span class="app-title">Wolny slot</span>
+              <span class="app-sub">Dodamy wkrótce</span>
+            </div>
+          </div>
+
+          <!-- Widok dziennika / planu lekcji -->
+          <div id="diary-view" class="sub-view hidden">
+            <div class="sub-top">
+              <div>
+                <h3>Dziennik – Plan lekcji</h3>
+                <p id="today-day-label" class="muted"></p>
+              </div>
+              <button class="secondary-btn back-to-apps" type="button">← Wróć do aplikacji</button>
+            </div>
+
+            <div class="day-tabs" id="day-tabs"></div>
+            <div id="schedule-list" class="schedule-list"></div>
+          </div>
+
+          <!-- Widok alarmu -->
+          <div id="alarm-view" class="sub-view hidden">
+            <div class="sub-top">
+              <div>
+                <h3>Alarm / Budzik</h3>
+                <p class="muted">Działa, gdy strona jest otwarta w Kiosku</p>
+              </div>
+              <button class="secondary-btn back-to-apps" type="button">← Wróć do aplikacji</button>
+            </div>
+
+            <div class="alarm-panel">
+              <input id="alarm-time-input" class="alarm-time-input" type="time" value="06:30" />
+
+              <div class="alarm-controls">
+                <button id="alarm-toggle-btn" class="primary-btn" type="button">
+                  Włącz alarm
+                </button>
+                <button id="alarm-test-btn" class="secondary-btn" type="button">
+                  Testuj dźwięk i ekran
+                </button>
+              </div>
+
+              <p id="alarm-status-text" class="alarm-status-text">Alarm jest wyłączony.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ŚRODKOWY EKRAN: GŁÓWNY HUB -->
+      <section class="screen" data-index="1">
+        <div class="screen-inner center-hub">
+          <div id="clock" class="clock">00:00</div>
+          <div id="date" class="date">Ładowanie daty...</div>
+
+          <div class="weather-card">
+            <div class="weather-main">
+              <span id="weather-temp" class="weather-temp">--°C</span>
+              <span id="weather-desc" class="weather-desc">Pobieranie pogody...</span>
+            </div>
+            <div id="weather-meta" class="weather-meta">Rawa Mazowiecka · Open-Meteo</div>
+          </div>
+
+          <div class="night-status-bar">
+            <span id="night-mode-label">Tryb dzienny (noc: 22:00–04:00)</span>
+            <button id="test-night-btn" class="mini-btn" type="button">Podgląd nocy</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PRAWY EKRAN: NOTATNIK -->
+      <section class="screen" data-index="2">
+        <div class="screen-inner">
+          <div class="screen-header">
+            <h2>Notatnik</h2>
+            <span id="notes-status" class="hint">Zapisuje się automatycznie</span>
+          </div>
+          <textarea
+            id="notes-area"
+            class="notes-area"
+            placeholder="Wpisz szybkie notatki, pomysły albo rzeczy do zapamiętania..."
+          ></textarea>
+        </div>
+      </section>
+
+      <!-- 4. SKRAJNIE PRAWY EKRAN: ZADANIA Z GODZINĄ -->
+      <section class="screen" data-index="3">
+        <div class="screen-inner">
+          <div class="screen-header">
+            <h2>Zadania na godzinę</h2>
+            <span class="hint">Alert blokujący o wybranej porze</span>
+          </div>
+
+          <form id="task-form" class="task-form">
+            <input
+              id="task-title"
+              class="task-input"
+              type="text"
+              placeholder="Np. Sprawdzić zadania lub ogarnąć biurko..."
+              required
+            />
+            <input
+              id="task-time"
+              class="task-time-input"
+              type="time"
+              value="18:00"
+              required
+            />
+            <button class="primary-btn" type="submit">Dodaj</button>
+          </form>
+
+          <div class="task-actions-bar">
+            <button id="test-alert-btn" class="secondary-btn" type="button">
+              Testuj alert blokujący
+            </button>
+          </div>
+
+          <ul id="task-list" class="task-list"></ul>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Blokujący modal alarmu i przypomnień -->
+  <div id="task-alert-backdrop" class="alert-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="task-alert-sweep" class="alert-sweep" aria-hidden="true"></div>
+    <div class="alert-card">
+      <div id="alert-badge" class="alert-badge">PRZYPOMNIENIE ZADANIA</div>
+      <div id="alert-task-time" class="alert-task-time">00:00</div>
+      <h3 id="alert-task-title" class="alert-task-title">Treść zadania</h3>
+      <button id="alert-done-btn" class="primary-btn alert-done-btn" type="button">
+        ✓ Zrobione
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
