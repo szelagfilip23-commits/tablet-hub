@@ -1,10 +1,10 @@
 // --- PLAN LEKCJI DO DZIENNIKA (podmień tu swoje przedmioty w razie potrzeby) ---
 const TIMETABLE = {
-  "Poniedziałek": ["Matematyka", "Język polski", "Informatyka", "Sieci / Systemy", "WF"],
-  "Wtorek": ["Język angielski", "Matematyka", "Programowanie", "Bazy danych", "Historia"],
-  "Środa": ["Informatyka", "Fizyka", "Język polski", "Język angielski", "Zajęcia zawodowe"],
-  "Czwartek": ["Matematyka", "Sieci komputerowe", "Programowanie", "Geografia", "WOS"],
-  "Piątek": ["Język angielski", "Język polski", "Informatyka", "WF", "Godzina wychowawcza"]
+  "Poniedziałek": ["Język polski", "Edukacja zdrowotna", "Biologia", "Biologia", "WF", "Biznes", "Projektowanie stron internetowych", "Informatyka"],
+  "Wtorek": ["Ekspolatcja urzadzeń technniki komputerowej", "Ekspolatcja urzadzeń technniki komputerowej", "Systemy operacyjne", "Systemy operacyjne", "Administracja sieci", "Eksplotacja urządzeń śieciowych", "Eksplotacja urządzeń śieciowych"],
+  "Środa": ["Matemtyka", "Język Rosyjski", "Język polski", "Język polski", "Wychowanie Fizyczne", "Lokalne sieci komputerowe", "Lokalne sieci komputerowe", "Administracja sieci", "Administracja sieci"],
+  "Czwartek": ["Geografia", "Matematyka", "Wychowanie Fizyczne", "Język Rosyjski", "Język angielski", "Edukacja obywatelska",],
+  "Piątek": ["Zajęcia z wychowawcą", "Historia", "Matentyka", "Wychowanie fizyczne", "Geografia", "Język angielski"]
 };
 
 const DAYS_ORDER = ["Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek"];
